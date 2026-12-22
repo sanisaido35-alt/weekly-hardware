@@ -7,7 +7,7 @@ W, H = 1280, 670
 F = "C:/Windows/Fonts/"
 def font(name, size): return ImageFont.truetype(F + name, size)
 out, week, big, caption = sys.argv[1:5]
-kind = sys.argv[5] if len(sys.argv) > 5 else "今週のハードウェアニュース"
+kind = sys.argv[5] if len(sys.argv) > 5 else "ハードウェアニュース"
 NAVY, ACC, WHITE, GRAY = (15, 27, 45), (0, 180, 140), (255, 255, 255), (170, 182, 198)
 im = Image.new("RGB", (W, H), NAVY); d = ImageDraw.Draw(im)
 d.rectangle([0, 0, 18, H], fill=ACC)
