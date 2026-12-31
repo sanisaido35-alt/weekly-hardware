@@ -20,7 +20,7 @@ for name, rows in [("EUV（最も細かい層に使う）", [("SK hynix の注�
 c.save(p("fig1_orders.png"))
 
 # 図2 お金と半導体の流れ
-c = Chart("売り手の Broadcom が、買い手の Oracle に代金を貸す",
+c = Chart("供給側の Broadcom が、買い手の Oracle に代金を貸す（報道）",
           "The Information が報じた流れ。両社の書類は、融資の相手や半導体の名前を挙げていない",
           "The Next Web、Stock Analysis（The Information の報道と両社の書類）", h=560)
 def box(x, w, name, role, col):
@@ -33,7 +33,7 @@ def arrow(x1, x2, y, s, col):
     c.d.polygon([(x2, y), (x2 - d * 22, y - 13), (x2 - d * 22, y + 13)], fill=col)
     for i, t in enumerate(s.split("\n")):
         c.text(((x1 + x2) / 2, y - 16 - (len(s.split("\n")) - 1 - i) * 30), t, 24, True, INK, "md")
-box(60, 260, "Broadcom", "半導体の売り手", BLUE)
+box(60, 260, "Broadcom", "半導体を供給", BLUE)
 box(550, 220, "Oracle", "半導体の買い手", ORANGE)
 box(1000, 220, "OpenAI", "半導体を使う", "#52514e")
 arrow(332, 538, 262, "最大157億ドル\nを貸す", BLUE)
