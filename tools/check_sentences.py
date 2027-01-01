@@ -16,6 +16,8 @@ for no,l in enumerate(L,1):
         if len(re.findall(r'(?<![にでとへから])は(?=[、一-龥ァ-ヶA-Za-z0-9])',b))>=3: w.append('「は」が3つ以上')
         if re.search(r'それでも[^。]*ため(?:です|だ)。?$',b): w.append('「それでも」と「ため」がねじれている')
         if re.search(r'(理由|課題|原因|目的|狙い)は[^。]*(ます|ました)。?$',b): w.append('主語が「〜は」なのに「〜ことです」で受けていない')
+        q0=re.findall(r'引いて|引きま|が引く|支えて|目が向|手もある|手があ|が解け',b)
+        if q0: w.append('曖昧な言葉：'+'・'.join(q0))
         q=re.findall(r'「([^」]{1,12})」',s)
         if q: w.append('かぎ括弧：'+'・'.join(q))
         if w: n+=1;print(f'{no}行 [{" / ".join(w)}]\n   {s}')
