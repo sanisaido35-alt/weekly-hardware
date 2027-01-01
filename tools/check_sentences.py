@@ -11,8 +11,8 @@ for no,l in enumerate(L,1):
         b=re.sub(r'（[^）]*）','',s).rstrip('。');w=[]
         m=re.search(r'と、([^、。]{2,30}?)(?:は|が)([^。]*)$',b)
         if m and re.search(SAY,m[2]) and len(b[:m.start()])>12: w.append(f'誰の話か（{m[1]}）が文の後ろにある')
-        if len(b)>90: w.append(f'長い（{len(b)}字）')
-        if b.count('、')>=5: w.append(f'読点が{b.count("、")}個')
+        if len(b)>60: w.append(f'長い（{len(b)}字）')
+        if b.count('、')>=4: w.append(f'読点が{b.count("、")}個')
         if len(re.findall(r'(?<![にでとへから])は(?=[、一-龥ァ-ヶA-Za-z0-9])',b))>=3: w.append('「は」が3つ以上')
         if re.search(r'それでも[^。]*ため(?:です|だ)。?$',b): w.append('「それでも」と「ため」がねじれている')
         if re.search(r'(理由|課題|原因|目的|狙い)は[^。]*(ます|ました)。?$',b): w.append('主語が「〜は」なのに「〜ことです」で受けていない')
